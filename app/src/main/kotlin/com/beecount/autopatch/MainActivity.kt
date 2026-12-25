@@ -28,6 +28,9 @@ class MainActivity : AppCompatActivity() {
     /** 用户正在编辑名单时，刷新不要用文件内容覆盖输入框。 */
     private var categoriesDirty = false
 
+    /** 程序化往输入框填内容时，别让 TextWatcher 把状态改成「有未保存的改动」。 */
+    private var settingText = false
+
     private var loading = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,7 +45,9 @@ class MainActivity : AppCompatActivity() {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
             override fun afterTextChanged(s: Editable?) {
+                if (settingText) return
                 categoriesDirty = true
+                findViewById<TextView>(R.id.category_status).text = getString(R.string.category_status_dirty)
             }
         })
         refresh()
@@ -69,7 +74,10 @@ class MainActivity : AppCompatActivity() {
         WindowInsetsControllerCompat(window, root).isAppearanceLightStatusBars = !dark
 
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            // 连输入法（IME）的高度一起吃下：键盘弹起时底部按钮不会被遮住。
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime(),
+            )
             toolbar.setPadding(barPadding[0], barPadding[1] + bars.top, barPadding[2], barPadding[3])
             view.setPadding(
                 rootPadding[0] + bars.left,
@@ -98,15 +106,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showCategories(result: CategoryListFile.Result) {
-        val count = CategoryStore.parse(result.text).size
-        findViewById<TextView>(R.id.category_status).text = if (count > 0) {
-            getString(R.string.category_status_ok, count, result.source)
-        } else {
-            getString(R.string.category_status_none)
-        }
         if (!categoriesDirty) {
+            settingText = true
             findViewById<EditText>(R.id.categories).setText(result.text)
+            settingText = false
             categoriesDirty = false
+        }
+        val count = CategoryStore.parse(result.text).size
+        findViewById<TextView>(R.id.category_status).text = when {
+            categoriesDirty -> getString(R.string.category_status_dirty)
+            count > 0 -> getString(R.string.category_status_ok, count)
+            else -> getString(R.string.category_status_none)
         }
     }
 

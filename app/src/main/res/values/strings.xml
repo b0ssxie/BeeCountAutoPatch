@@ -4,16 +4,20 @@
     <string name="xposed_description">为自动记账(AutoAccounting)注入蜜蜂记账(BeeCount)适配：经 beecount://add 深链写入账单。</string>
     <string name="version_format">模块版本 %1$s</string>
 
-    <string name="category_title">蜜蜂记账分类名单（可选）</string>
-    <string name="category_placeholder">每行一个分类名，例如：\n餐饮\n娱乐\n其他</string>
-    <string name="category_hint">填这里之后，自动记账里那些在蜜蜂记账中不存在的分类会归到「其他」，原分类仍会写进备注。留空则不做兜底，按原分类照发。请先在蜜蜂记账里建好「其他」这个分类，并用 root 保存。</string>
+    <string name="category_title">蜜蜂记账分类名单</string>
+    <string name="category_placeholder">每行一个分类名</string>
+    <string name="category_hint">填蜜蜂记账里已有的分类名，每行一个（例如 餐饮、娱乐、交通）。\n不填也能用，只是对不上的分类会被蜜蜂记账拒绝。保存时需授权 root。</string>
     <string name="btn_save_categories">保存名单</string>
     <string name="btn_clear_categories">清空名单</string>
     <string name="category_status_loading">读取中…</string>
-    <string name="category_status_ok">已读取 %1$d 个分类（%2$s）</string>
-    <string name="category_status_none">未设置，不做兜底</string>
+    <string name="category_status_ok">已读取 %1$d 个分类</string>
+    <string name="category_status_none">未设置 · 不做兜底</string>
+    <string name="category_status_dirty">有未保存的改动</string>
     <string name="category_saved">名单已保存</string>
     <string name="category_saved_empty">名单已清空，不再兜底</string>
     <string name="category_save_failed">保存失败（需要 root 授权）</string>
-    <string name="log_location_hint">运行日志不再写文件：模块日志直接进 LSPosed 自带的日志页 —— 打开 LSPosed → 日志，搜 [BeeCountAutoPatch] 即可。本界面因此也不需要读写自动记账的私有目录。</string>
+
+    <string name="rules_title">分类怎么判</string>
+    <string name="rules_body">① 子类在名单里 → 直接用它\n② 子类不在、父类在 → 用父类（餐饮-夜宵 → 餐饮）\n③ 都不在，或分类为空 → 归到「其他」，原分类写进备注（原分类:夜宵 | 小龙虾）\n\n名单为空时不兜底，按原分类发送。兜底目标「其他」要先在蜜蜂记账里建好。</string>
+    <string name="log_location_hint">日志在 LSPosed 里看：LSPosed → 日志 → 搜 [BeeCountAutoPatch]。本界面不再读取日志文件。</string>
 </resources>
