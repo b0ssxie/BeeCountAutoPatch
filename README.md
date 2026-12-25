@@ -4,7 +4,7 @@
 
 它**不改 AutoAccounting 的源码**，而是在运行时 hook 它的记账应用适配层，把「蜜蜂记账」作为可选的目标记账应用注入进去。
 
-当前版本：**1.4.0**
+当前版本：**1.4.1**
 
 ## 它能做什么
 
@@ -146,7 +146,7 @@ JAVA_HOME=<jdk17> ANDROID_HOME=<android-sdk> gradle testDebugUnitTest
 - 推 `v*` 标签 → 自动创建 Release 并附上这两个 APK：
 
   ```bash
-  git tag v1.4.0 && git push origin v1.4.0
+  git tag v1.4.1 && git push origin v1.4.1
   ```
 
 工作流见 `.github/workflows/build.yml`。构建后还会校验 APK 里确实打进了 `META-INF/xposed/*` 元数据，避免出现「能编译、装上去框架却不认模块」的情况。
